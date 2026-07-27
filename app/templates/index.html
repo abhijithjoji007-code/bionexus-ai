@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An AI-powered biotechnology learning and research workspace.">
+  <title>BioNexus AI — Biotechnology Knowledge Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/ngl@2.4.0/dist/ngl.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="BioNexus AI home">
+      <span class="brand-mark">B</span>
+      <span>
+        <strong>BioNexus AI</strong>
+        <small>Biotech Knowledge Hub</small>
+      </span>
+    </a>
+
+    <nav class="top-actions" aria-label="Primary navigation">
+      <button class="ghost-button" type="button" data-scroll="explore">Explore</button>
+      <button class="ghost-button" type="button" data-scroll="ai-tools">AI Tools</button>
+      <a class="outline-button" href="/docs" target="_blank" rel="noopener">API Docs</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="pill">BIOINFORMATICS · GENERATIVE AI · EDUCATION</span>
+        <h1>Explore biology through trusted data and intelligent tools.</h1>
+        <p>
+          Search genes, proteins, diseases, publications and structures in one focused workspace.
+          Learn faster with an AI tutor, flashcards, quizzes and research-paper summaries.
+        </p>
+        <div class="hero-actions">
+          <button class="primary-button" type="button" data-scroll="explore">Start exploring</button>
+          <button class="secondary-button" type="button" data-scroll="ai-tools">Ask the AI tutor</button>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbital-card">
+          <div class="dna-icon">🧬</div>
+          <p>Connected biological knowledge</p>
+          <div class="stat-row">
+            <span><strong>5+</strong> trusted data sources</span>
+            <span><strong>12</strong> integrated tools</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="safety-banner" role="note">
+      <span>ⓘ</span>
+      <p>
+        <strong>Educational use only.</strong> This platform does not provide medical diagnosis,
+        treatment advice or a substitute for approved laboratory SOPs and trained supervision.
+      </p>
+    </section>
+
+    <section class="section" id="explore">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">DISCOVER</span>
+          <h2>Scientific database explorers</h2>
+        </div>
+        <p>Query live public databases without downloading large datasets to your computer.</p>
+      </div>
+
+      <div class="tool-grid">
+        <article class="tool-card">
+          <div class="tool-icon">🧬</div>
+          <div>
+            <h3>Gene Search</h3>
+            <p>Find gene function, chromosome location, aliases and genomic coordinates.</p>
+          </div>
+          <label for="geneInput">Gene symbol</label>
+          <div class="input-row">
+            <input id="geneInput" placeholder="BRCA1" autocomplete="off">
+            <button type="button" data-action="gene">Search</button>
+          </div>
+          <small>Source: NCBI Gene</small>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">🧪</div>
+          <div>
+            <h3>Protein Search</h3>
+            <p>Inspect protein function, sequence, molecular mass and cellular location.</p>
+          </div>
+          <label for="proteinInput">Protein or gene name</label>
+          <div class="input-row">
+            <input id="proteinInput" placeholder="hemoglobin" autocomplete="off">
+            <button type="button" data-action="protein">Search</button>
+          </div>
+          <small>Source: UniProt</small>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">🩺</div>
+          <div>
+            <h3>Disease Explorer</h3>
+            <p>Build a student-friendly overview with related biomedical publications.</p>
+          </div>
+          <label for="diseaseInput">Disease name</label>
+          <div class="input-row">
+            <input id="diseaseInput" placeholder="Alzheimer's disease" autocomplete="off">
+            <button type="button" data-action="disease">Explore</button>
+          </div>
+          <small>Sources: Europe PMC + optional AI</small>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">🧫</div>
+          <div>
+            <h3>Genome Browser</h3>
+            <p>View chromosome coordinates, genomic span, biotype and transcripts.</p>
+          </div>
+          <label for="genomeInput">Gene symbol</label>
+          <div class="input-row">
+            <input id="genomeInput" placeholder="TP53" autocomplete="off">
+            <button type="button" data-action="genome">Browse</button>
+          </div>
+          <small>Source: Ensembl</small>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">📚</div>
+          <div>
+            <h3>Research Papers</h3>
+            <p>Discover papers, abstracts, citations and open-access links.</p>
+          </div>
+          <label for="paperInput">Research topic</label>
+          <div class="input-row">
+            <input id="paperInput" placeholder="synthetic biology" autocomplete="off">
+            <button type="button" data-action="papers">Search</button>
+          </div>
+          <small>Source: Europe PMC</small>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">🧊</div>
+          <div>
+            <h3>Protein Viewer</h3>
+            <p>Load an interactive three-dimensional structure in your browser.</p>
+          </div>
+          <label for="pdbInput">PDB identifier</label>
+          <div class="input-row">
+            <input id="pdbInput" placeholder="4HHB" autocomplete="off">
+            <button type="button" data-action="structure">Visualize</button>
+          </div>
+          <small>Source: RCSB Protein Data Bank</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="ai-tools">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">LEARN</span>
+          <h2>AI-powered study and research tools</h2>
+        </div>
+        <p>AI features require your Gemini API key; database explorers continue working without it.</p>
+      </div>
+
+      <div class="ai-layout">
+        <article class="assistant-panel">
+          <div class="assistant-header">
+            <div>
+              <span class="online-dot"></span>
+              <strong>Research Assistant</strong>
+            </div>
+            <span class="assistant-label">RAG-style literature support</span>
+          </div>
+          <div class="assistant-body">
+            <div class="assistant-message">
+              Ask a focused biotechnology question. I will retrieve relevant publication abstracts and build a grounded explanation.
+            </div>
+          </div>
+          <label class="sr-only" for="researchInput">Research question</label>
+          <div class="assistant-compose">
+            <textarea id="researchInput" placeholder="Example: How are extracellular vesicles used in cancer biomarkers?"></textarea>
+            <button class="send-button" type="button" data-action="research">Ask</button>
+          </div>
+        </article>
+
+        <div class="mini-tool-grid">
+          <article class="mini-tool">
+            <span>🎓</span>
+            <h3>AI Tutor</h3>
+            <p>Get an intuitive lesson, analogy, common mistakes and self-check questions.</p>
+            <input id="tutorInput" placeholder="Glycolysis">
+            <button type="button" data-action="tutor">Teach me</button>
+          </article>
+
+          <article class="mini-tool">
+            <span>🗂️</span>
+            <h3>Flashcards</h3>
+            <p>Generate interactive study cards that reveal answers on click.</p>
+            <input id="flashInput" placeholder="Microbiology">
+            <button type="button" data-action="flashcards">Generate cards</button>
+          </article>
+
+          <article class="mini-tool">
+            <span>✅</span>
+            <h3>Quiz Generator</h3>
+            <p>Create scored multiple-choice questions with explanations.</p>
+            <input id="quizInput" placeholder="Biochemistry">
+            <button type="button" data-action="quiz">Start quiz</button>
+          </article>
+
+          <article class="mini-tool">
+            <span>✂️</span>
+            <h3>CRISPR Learning Guide</h3>
+            <p>Learn PAMs, guide-selection concepts, controls, ethics and off-target reasoning.</p>
+            <input id="crisprInput" placeholder="TP53">
+            <button type="button" data-action="crispr">Explain concepts</button>
+          </article>
+
+          <article class="mini-tool">
+            <span>🧩</span>
+            <h3>Mutation Explainer</h3>
+            <p>Understand mutation notation and possible consequence categories.</p>
+            <input id="mutationInput" placeholder="BRCA1 c.68_69del">
+            <button type="button" data-action="mutation">Explain</button>
+          </article>
+
+          <article class="mini-tool">
+            <span>🎯</span>
+            <h3>Drug-Target Explorer</h3>
+            <p>Review established and investigational biological target classes.</p>
+            <input id="drugInput" placeholder="Glioblastoma">
+            <button type="button" data-action="drug-targets">Explore</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">STUDY LIBRARY</span>
+          <h2>Protocols, pathways and paper analysis</h2>
+        </div>
+      </div>
+
+      <div class="library-grid">
+        <article class="library-card">
+          <h3>Lab protocol overview</h3>
+          <p>Review purpose, stages, controls, safety principles and troubleshooting categories.</p>
+          <select id="protocolInput">
+            <option value="pcr">PCR</option>
+            <option value="western-blot">Western blot</option>
+            <option value="gram-stain">Gram stain</option>
+          </select>
+          <button type="button" data-action="protocol">Open overview</button>
+        </article>
+
+        <article class="library-card">
+          <h3>Pathway explorer</h3>
+          <p>Understand purpose, cellular location, major stages and key enzymes.</p>
+          <select id="pathwayInput">
+            <option value="glycolysis">Glycolysis</option>
+            <option value="tca">TCA cycle</option>
+            <option value="mapk">MAPK signalling</option>
+            <option value="jak-stat">JAK–STAT signalling</option>
+          </select>
+          <button type="button" data-action="pathway">Explore pathway</button>
+        </article>
+
+        <article class="library-card upload-card">
+          <h3>Research-paper summarizer</h3>
+          <p>Upload a text-based PDF, maximum 5 MB. Only the first 15 pages are processed.</p>
+          <label class="file-picker" for="pdfInput">
+            <input id="pdfInput" type="file" accept="application/pdf">
+            <span id="fileLabel">Choose a PDF</span>
+          </label>
+          <button type="button" data-action="pdf">Summarize paper</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="results-section" id="resultsSection">
+      <div class="results-heading">
+        <div>
+          <span class="section-kicker">RESULTS</span>
+          <h2 id="resultsTitle">Your results will appear here</h2>
+        </div>
+        <button id="clearResults" class="ghost-button hidden" type="button">Clear</button>
+      </div>
+
+      <div id="statusBox" class="status-box hidden" aria-live="polite"></div>
+      <div id="results" class="results-container empty-state">
+        <div class="empty-illustration">⌁</div>
+        <h3>Choose a tool to begin</h3>
+        <p>Results will be transformed into readable cards instead of raw JSON.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <strong>BioNexus AI</strong>
+      <p>FastAPI · NCBI · UniProt · Ensembl · RCSB PDB · Europe PMC · Gemini</p>
+    </div>
+    <span>Built as an educational biotechnology portfolio project.</span>
+  </footer>
+</body>
+</html>
